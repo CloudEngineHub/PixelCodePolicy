@@ -1,0 +1,18 @@
+{
+  "name": "sprint",
+  "frozen_utc": "2026-12-15T15:09:00.146908+00:00",
+  "description": "Fast takeoff and tight arcs at the third gate. Cleaned source and unchanged settings from d18.",
+  "observation": [
+    "fpv"
+  ],
+  "files": {
+    "geom.py": "985868e265d291bf638df2d329cec95310121292d0bb7bfa8abffecccbed6dad",
+    "sight.py": "b14446e94c8390c48eed2cdc6b970f1704ebc080d6bf7ffdbcabe9e90ffd0e1b",
+    "observer.py": "2682eeff73d7993bdcf2219d62d7f7018a60e16b008747cee9ab8bbcaebc7642",
+    "line.py": "4cfa774cfccbc9b7643f8a473c2bec57171fa7c057ce214a70d01071cafa8083",
+    "policy.py": "090b202bef3a68602519ce6f57c232d9ffb6f24606283ffe2f2fa3e752cdd8c2",
+    "settings.json": "fd323e4ed89514fe03f3eb91973579db045dff3ba1cf208373b0710630c5cd4e"
+  },
+  "overrides": {},
+  "settings_from": "d18"
+}

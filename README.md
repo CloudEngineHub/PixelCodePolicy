@@ -70,6 +70,8 @@ https://github.com/user-attachments/assets/09ac9fc2-1d8f-492d-9a87-0f3cc5d27369
 
 ## News
 
+- **[2026-12]** 🏁 **Pixel Code Policy on drone racing.** A quadrotor races through four gates on the Level 2 track of the TUM [drone racing benchmark](https://github.com/learnsyslab/lsy_drone_racing) (Crazyflow simulator) from its onboard RGB camera alone: no position, velocity, IMU or gate positions. The policy is written entirely as code by a coding agent, from 50 demonstrations of an RL racing policy; every 20 ms it reads one 320×240 image and sends roll, pitch, yaw and thrust. On 100 unseen random layouts (gates moved by up to 15 cm and turned by up to 11°) it finishes 94 laps, with a mean lap of 5.88 s, under 8 ms per call on one CPU core and no neural network at inference time. In simulation. ▶ [Video](assets/news/pcp_drone_racing.mp4) · Code: [drone racing](sim_tasks/drone_racing)
+  <br><a href="assets/news/pcp_drone_racing.mp4"><img src="assets/news/pcp_drone_racing.gif" alt="A simulated quadrotor races through four green gates with its onboard camera view in the corner; the full-screen flight shrinks into a three-by-three grid of nine random layouts, all flown by the same code and all finishing in about 5.9 s." width="100%"></a>
 - **[2026-12]** 📦 **Code for the simulated tasks.** The final Pixel Code Policies of ping-pong juggling, pen spinning, in-hand cube rotation, Push-T and Dex-S0 spray painting are in [`sim_tasks/`](sim_tasks): code and fitted parameters, one folder per task. The simulation setup Claude explored them in, with install steps and the commands that reproduce the reported numbers, is in [`claude_exploration_setup/`](claude_exploration_setup).
 - **[2026-12]** 🚀 **Pushing Pixel Code Policy to the limit.** Two harder tasks with the same prompt, still with no neural network at inference time. **Ping-pong ball juggling with random kicks** (Franka arm with a paddle, MuJoCo): from two camera images, the code sends 16-step action chunks of paddle poses at 50 Hz and keeps the ball up for 20 s in all 100 test episodes, each with about six random kicks that never appear in its demonstrations (replaying the most similar demonstration without cameras succeeds in 1%, even without kicks). **Pen spinning** (Wuji Hand 2, wuji-mjlab): the code outputs all 20 finger joint angles, 50 times a second, and finishes the 19-second spinning routine in 85% of 200 episodes with a new pen size, mass and friction, against 97% for the released RL policy it learned from. Both in simulation. We can't stop playing with it 🤯 Try it with your Claude on your own tasks! If there's a task you'd love to see and you can get demonstrations for it, feel free to ping us 🙌 ▶ [Video](assets/news/pcp_juggle_pen.mp4) · Code: [juggling](sim_tasks/ping_pong_juggling), [pen spinning](sim_tasks/pen_spinning)
   <br><a href="assets/news/pcp_juggle_pen.mp4"><img src="assets/news/pcp_juggle_pen.gif" alt="Two simulations side by side: a robot arm with a round paddle keeps a ping-pong ball bouncing while arrows mark random kicks to the ball, and a robot hand spins a pen. Under each, counters and the two camera images the code reads." width="100%"></a>
@@ -280,9 +282,11 @@ The tested program for each of the 50 tasks. See [`robotwin/`](robotwin).
 | [In-hand cube rotation](sim_tasks/cube_rotation) | MuJoCo Playground, LEAP hand | 2 RGB cameras + 16 joint angles | [654 lines](sim_tasks/cube_rotation/policy/policy.py) |
 | [Push-T](sim_tasks/push_t) | gym-pusht | one 96×96 RGB image + pusher position | [1122 lines](sim_tasks/push_t/policy/policy.py) |
 | [Dex-S0 spray painting](sim_tasks/dex_s0_spray) | DexSuite, Sharpa hand | wrist depth + finger angles + upstream plan | [583 lines](sim_tasks/dex_s0_spray/policy/policy.py) |
+| [Drone racing](sim_tasks/drone_racing) | lsy_drone_racing Level 2, Crazyflow quadrotor | one 320×240 onboard RGB image | [1361 lines](sim_tasks/drone_racing/policy/policy.py) |
 
 None of them gets the simulator's object state. Results are on each task page; to run the policies and reproduce
 them, see [`claude_exploration_setup/`](claude_exploration_setup), the simulation setup Claude explored these tasks in.
+The drone-racing policy has its own script, [`sim_tasks/drone_racing/eval_drone.py`](sim_tasks/drone_racing/eval_drone.py).
 
 ## Run a released policy
 
@@ -337,7 +341,7 @@ scripts/
 real_world/<task>/              README + policy/ (run-time files) for 14 real-world tasks
 real_world/adaptation/<case>/   four adapted programs
 robotwin/<task>/                README + policy/ for each of the 50 RoboTwin 2.0 tasks
-sim_tasks/<task>/               README + policy/ for five simulated tasks (juggling, pen, cube, Push-T, Dex-S0)
+sim_tasks/<task>/               README + policy/ for six simulated tasks (juggling, pen, cube, Push-T, Dex-S0, drone)
 claude_exploration_setup/       the simulation setup Claude explored the simulated tasks in: run and reproduce them
 assets/                         videos used in the READMEs
 ```
