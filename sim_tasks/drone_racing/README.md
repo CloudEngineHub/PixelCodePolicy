@@ -1,7 +1,7 @@
 # Drone racing
 
-<p align="center"><img src="../../assets/news/pcp_drone_racing.gif" alt="A simulated quadrotor races through green gates; the full-screen flight shrinks into a three-by-three grid of nine random layouts, all flown by the same code and all finishing in about 5.9 s" width="60%"></p>
-<p align="center"><sub>This policy in simulation: one flight, then nine random layouts flown in sync.</sub></p>
+<p align="center"><img src="../../assets/news/pcp_drone_racing.gif" alt="A simulated quadrotor races through green gates; the full-screen flight shrinks into a three-by-three grid of nine random layouts, all flown by the same code and all finishing in about 5.9 s. Then a turn plays, mostly in slow motion, next to the policy's code, with the lines that run highlighted" width="100%"></p>
+<p align="center"><sub>This policy in simulation: one flight, nine random layouts flown in sync, then a turn, mostly in slow motion, next to the code that flies it.</sub></p>
 
 **Task.** Fly a quadrotor through four gates in order, as fast as possible, on the Level 2 track of the TUM drone
 racing benchmark. Every flight moves the gates by up to 15 cm and turns them by up to 11°, shifts the poles, the start
